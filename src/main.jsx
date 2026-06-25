@@ -567,6 +567,117 @@ function Footer() {
   );
 }
 
+// New components for IBT-inspired structure
+
+function TrustBadges() {
+  return (
+    <section className="trust-badges">
+      <div className="badge-item">
+        <ShieldCheck size={32} />
+        <div>
+          <strong>Govt. Approved</strong>
+          <span>Punjab Government Certified</span>
+        </div>
+      </div>
+      <div className="badge-item">
+        <Star size={32} />
+        <div>
+          <strong>4.8/5 Rating</strong>
+          <span>143+ Reviews</span>
+        </div>
+      </div>
+      <div className="badge-item">
+        <UsersRound size={32} />
+        <div>
+          <strong>21+ Years</strong>
+          <span>Of Visa Excellence</span>
+        </div>
+      </div>
+      <div className="badge-item">
+        <FileCheck2 size={32} />
+        <div>
+          <strong>High Success Rate</strong>
+          <span>In Complex & Refusal Cases</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ChooseDestination() {
+  return (
+    <section className="section destinations-showcase" id="destinations">
+      <div className="section-head text-center mx-auto">
+        <p className="eyebrow">Where do you want to go?</p>
+        <h2>Choose Your Dream Destination</h2>
+      </div>
+      <div className="destinations-cards">
+        {destinations.map(([country, items]) => (
+          <div className="dest-card" key={country}>
+            <h3>{country}</h3>
+            <ul>
+              {items.map((item) => <li key={item}><CheckCircle2 size={16} /> {item}</li>)}
+            </ul>
+            <a href={`https://wa.me/${phone.replace('+', '')}?text=I%20am%20interested%20in%20${country}`} className="dest-cta" target="_blank" rel="noreferrer">
+              Apply for {country} <ArrowRight size={16} />
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProgramsAndEligibility() {
+  return (
+    <section className="section programs-eligibility">
+      <div className="pe-grid">
+        <div className="pe-box">
+          <h3>Available Programs</h3>
+          <ul>
+            <li><strong>Post Diploma / PG Diploma</strong> - Fast track programs for graduates.</li>
+            <li><strong>Undergraduate (Bachelors)</strong> - 3 to 4-year degree programs.</li>
+            <li><strong>Post Graduate (Masters)</strong> - Advanced degree programs.</li>
+            <li><strong>Language Courses</strong> - ESL and pathway programs.</li>
+          </ul>
+        </div>
+        <div className="pe-box">
+          <h3>Basic Eligibility Criteria</h3>
+          <ul>
+            <li><strong>Academics:</strong> Minimum 50-60% in previous qualifications.</li>
+            <li><strong>Language:</strong> Required IELTS / PTE / TOEFL scores.</li>
+            <li><strong>Gap Acceptability:</strong> Justifiable gaps are accepted in many countries.</li>
+            <li><strong>Funds:</strong> Sufficient financial proof as per country norms.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TopUniversities() {
+  const unis = [
+    'Centennial College', 'Humber College', 'Lambton College', 'Sheridan College', 'York University',
+    'Seneca College', 'George Brown College', 'Conestoga College', 'Langara College', 'University of Melbourne',
+    'University of Sydney', 'Monash University'
+  ];
+  return (
+    <section className="section top-unis">
+      <div className="section-head text-center mx-auto">
+        <p className="eyebrow">Study in Recognized Institutions</p>
+        <h2>Top Universities & Colleges</h2>
+      </div>
+      <div className="uni-marquee">
+        <div className="uni-track">
+          {unis.map(u => <span key={u} className="uni-item">{u}</span>)}
+          {/* Duplicate for infinite scroll effect */}
+          {unis.map(u => <span key={`dup-${u}`} className="uni-item">{u}</span>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   return (
     <>
@@ -575,17 +686,23 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <About />
+        <TrustBadges />
+        <ChooseDestination />
+        
+        {/* Bring Enquiry form higher up to capture leads early */}
+        <EnquiryForm />
+        
         <ProductsAndDeals />
-        <Gallery id="success" title="Visa Success Stories" eyebrow="Client Success" />
-        <TaskGrid />
-        <Stats />
-        <Destinations />
+        <ProgramsAndEligibility />
+        <TopUniversities />
+        
         <Services />
         <Process />
-        <Gallery id="gallery" title="Gallery & Office" eyebrow="Inside GCIS" />
+        
+        <Gallery id="success" title="Visa Success Stories" eyebrow="Client Success" />
         <Reviews />
-        <EnquiryForm />
+        
+        <About />
         <Contact />
       </main>
       <a className="floating-whatsapp" href={`https://wa.me/${phone.replace('+', '')}`} aria-label="Chat on WhatsApp">

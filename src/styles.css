@@ -739,6 +739,184 @@ footer p {
   line-height: 1.5;
 }
 
+/* --- IBT-INSPIRED SECTIONS CSS --- */
+
+.trust-badges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background: var(--navy);
+  padding: 32px clamp(18px, 5vw, 72px);
+  color: #fff;
+  margin-top: -34px;
+  position: relative;
+  z-index: 5;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.badge-item svg {
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+.badge-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-item strong {
+  font-size: 18px;
+}
+
+.badge-item span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+
+.destinations-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.dest-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(16, 47, 87, 0.04);
+  transition: transform 0.2s;
+}
+
+.dest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(16, 47, 87, 0.08);
+}
+
+.dest-card h3 {
+  font-size: 26px;
+  color: var(--navy);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dest-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+}
+
+.dest-card li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #42526a;
+}
+
+.dest-card li svg {
+  color: #19956d;
+}
+
+.dest-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.dest-cta:hover {
+  color: var(--orange);
+}
+
+.pe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.pe-box {
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(16, 47, 87, 0.04);
+}
+
+.pe-box h3 {
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 24px;
+}
+
+.pe-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pe-box li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 16px;
+  color: #42526a;
+  line-height: 1.6;
+}
+
+.pe-box li::before {
+  content: "•";
+  color: var(--orange);
+  font-size: 24px;
+  position: absolute;
+  left: 0;
+  top: -4px;
+}
+
+.pe-box strong {
+  color: var(--navy);
+}
+
+.top-unis {
+  overflow: hidden;
+}
+
+.uni-marquee {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  overflow: hidden;
+  background: #fff;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.uni-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.uni-item {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--muted);
+  margin: 0 40px;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 /* --- NEW COMPONENTS CSS --- */
 
 /* Popup Overlay */
@@ -1024,13 +1202,16 @@ footer p {
 
 @media (max-width: 1040px) {
   .about-grid,
-  .enquiry-container {
+  .enquiry-container,
+  .pe-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
 
   .reviews-grid,
-  .deals-grid {
+  .deals-grid,
+  .destinations-cards,
+  .trust-badges {
     grid-template-columns: repeat(2, 1fr);
   }
   .site-header {
@@ -1092,7 +1273,9 @@ footer p {
 
 @media (max-width: 600px) {
   .reviews-grid,
-  .deals-grid {
+  .deals-grid,
+  .destinations-cards,
+  .trust-badges {
     grid-template-columns: 1fr;
   }
   
