@@ -1,27 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import { createRoot } from 'react-dom/client';
-import {
-  ArrowRight,
-  AtSign,
-  BookOpenCheck,
-  CheckCircle2,
-  ChevronRight,
-  Clock3,
-  FileCheck2,
-  GraduationCap,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Plane,
-  Search,
-  Share2,
-  ShieldCheck,
-  Star,
-  UsersRound,
-  X
-} from 'lucide-react';
-import './styles.css';
+// import React, { useState, useEffect } from 'react';
+// import { createRoot } from 'react-dom/client';
+// import {
+//   ArrowRight,
+//   AtSign,
+//   BookOpenCheck,
+//   CheckCircle2,
+//   ChevronRight,
+//   Clock3,
+//   FileCheck2,
+//   GraduationCap,
+//   Mail,
+//   MapPin,
+//   MessageCircle,
+//   Phone,
+//   Plane,
+//   Search,
+//   Share2,
+//   ShieldCheck,
+//   Star,
+//   UsersRound,
+//   X
+// } from 'lucide-react';
+// import './styles.css';
 
 const phone = '+918496810000';
 const altPhone = '+917696271575'; // Updated phone number
